@@ -1,0 +1,216 @@
++++ toml
+locale = "en"
+
++++ faber
+# Only scanner-reported metadata enters this model. No audio inference.
+@ public
+class Reading {
+    let string systemName
+    let string site
+    let string frequency
+    let string talkgroup
+    let string channel
+    let string gate
+    let string mode
+    let int rssi
+}
+
+@ public
+fn valid_signal(int dbm) → bool {
+    # Exclude missing fields, the -999 sentinel and nonnegative placeholders.
+    return dbm ≽ -160 and dbm ≺ 0
+}
+
+@ public
+fn label_for_gate(string gate) → string {
+    if gate ≡ "Unmute" then return "Unmuted"
+    if gate ≡ "Mute" then return "Muted"
+    return "Unknown"
+}
+
+@ public
+fn same_event(Reading previous, Reading current, f64 gap) → bool {
+    # Group contiguous observations. Never bridge a stalled connection.
+    if gap ≻ 1.5 or gap ≺ 0.0 then return false
+    if previous.mode ≢ current.mode or previous.gate ≢ current.gate then return false
+    if previous.systemName ≢ current.systemName or previous.site ≢ current.site then return false
+    if previous.talkgroup ≢ current.talkgroup or previous.channel ≢ current.channel then return false
+    return previous.frequency ≡ current.frequency
+}
+
+@ public
+class Summary {
+    let int observations
+    let int measured
+    let int totalDbm
+    let int peak
+    let int openings
+}
+
+@ public
+fn initial_summary() → Summary {
+    return Summary { observations = 0, measured = 0, totalDbm = 0, peak = -999, openings = 0 }
+}
+
+@ public
+fn observe(Summary prior, Reading sample, bool opened) → Summary {
+    let bool measured ← valid_signal(sample.rssi)
+    let int peak ← measured and sample.rssi ≻ prior.peak ✓ sample.rssi ✗ prior.peak
+    return Summary {
+        observations = prior.observations + 1,
+        measured = prior.measured + (measured ✓ 1 ✗ 0),
+        totalDbm = prior.totalDbm + (measured ✓ sample.rssi ✗ 0),
+        peak = peak,
+        openings = prior.openings + (opened ✓ 1 ✗ 0)
+    }
+}
+
+@ public
+fn mean_signal(Summary stats) → f64 {
+    if stats.measured ≡ 0 then return -999.0
+    return (stats.totalDbm ↦ f64) / (stats.measured ↦ f64)
+}
+
+@ public
+fn begins_reception(string priorGate, string nextGate, f64 gap) → bool {
+    return nextGate ≡ "Unmute" and (priorGate ≢ "Unmute" or gap ≻ 1.5 or gap ≺ 0.0)
+}
+
+@ public
+fn retry_delay(int failures) → int {
+    if failures ≼ 1 then return 2
+    if failures ≡ 2 then return 5
+    if failures ≡ 3 then return 10
+    return 30
+}
+
+# North-up regional equirectangular grid, 160 km wide by 106 2/3 km tall.
+@ public
+fn east_km(f64 longitude) → f64 {
+    return (longitude + 82.55) * 160.0 / 1.76
+}
+
+@ public
+fn north_km(f64 latitude) → f64 {
+    return (latitude - 35.5) * (320.0 / 3.0) / 0.96
+}
+
+# A response represents a 400 ms observation, not a counted voice call.
+# Use observation timestamps in both live and replay mode.
+@ public
+fn activity_weight(f64 age) → f64 {
+    if age ≺ 0.0 or age ≻ 120.0 then return 0.0
+    return 0.4 * exp (0.0 - age / 22.0)
+}
+
+@ public
+fn activity_width(f64 weightedSeconds) → f64 {
+    return 1.0 - exp (0.0 - weightedSeconds / 6.0)
+}
+
+@ public
+fn signal_column(int dbm, f64 secondsSinceReception) → f64 {
+    if ¬ valid_signal(dbm) or secondsSinceReception ≺ 0.0 then return 0.0
+    if secondsSinceReception ≻ 60.0 then return 0.0
+    let f64 scaled ← ((dbm ↦ f64) + 125.0) / 65.0
+    let f64 capped ← scaled ≻ 1.0 ✓ 1.0 ✗ scaled
+    let f64 level ← capped ≺ 0.06 ✓ 0.06 ✗ capped
+    return level * exp (0.0 - secondsSinceReception / 13.0)
+}
+
+# Speech is positive evidence. An empty transcript alone carries no noise verdict.
+# Flatness and modulation describe the actual PCM, independent of RF signal level.
+@ public
+fn acoustic_state(f64 duration, f64 level, f64 variation, f64 flatness, bool words, bool voice, bool ready) → string {
+    if ¬ ready then return "Unavailable"
+    if level ≺ -55.0 and ¬ words then return "Quiet"
+    if words then return "Speech"
+    if voice then return "Possible speech"
+    if duration ≺ 2.0 then return "Too short"
+    if level ≽ -48.0 and variation ≺ 2.5 and flatness ≻ 0.52 then return "Steady noise"
+    return "Uncertain"
+}
+
+@ public
+fn static_warning(f64 continuousNoise, f64 dwell, bool unmuted) → bool {
+    return unmuted and dwell ≽ 15.0 and continuousNoise ≽ 15.0
+}
+
+# Phrase boundaries use 20 ms RMS readings from the original audio. Look
+# for a drop relative to the local voice level, even above the noise floor.
+# Return the exclusive cut index, keeping the end of the pause for the next word.
+@ public
+fn phrase_cut(list<f64> levels) → int {
+    let int n ← levels.length()
+    if n ≺ 80 then return 0
+    let int head ← n ≻ 170 ✓ n - 170 ✗ 0
+    mut f64 peak ← -120.0
+    mut f64 total ← 0.0
+    mut f64 squares ← 0.0
+    for exclusive n let i {
+        let f64 db ← levels[i]
+        if i ≽ head and db ≻ peak then peak ← db
+        total ← total + db
+        squares ← squares + db * db
+    }
+    let f64 span ↤ n
+    let f64 mean ← total / span
+    # Silence and sustained noise still need periodic health checks.
+    if n ≡ 250 and (peak ≺ -55.0 or squares / span - mean * mean ≺ 1.0) then return n
+    return detect_pause(levels, head, peak)
+}
+
+fn detect_pause(list<f64> levels, int head, f64 peak) → int {
+    let int n ← levels.length()
+    let int shorter ← n ≺ 450 ✓ 10 ✗ 7
+    let int required ← n ≺ 300 ✓ 15 ✗ shorter
+    let f64 relaxedDrop ← n ≺ 450 ✓ 7.5 ✗ 6.0
+    let f64 drop ← n ≺ 300 ✓ 9.0 ✗ relaxedDrop
+    let f64 threshold ← peak - drop ≺ -56.0 ✓ -56.0 ✗ peak - drop
+    mut int quiet ← 0
+    mut int voiced ← 0
+    # Require multiple loud frames: a lone impulse cannot trigger an endpoint.
+    for range head ‥ n let i {
+        if levels[i] ≻ threshold {
+            quiet ← 0
+            voiced ← voiced + 1
+        } else {
+            quiet ← quiet + 1
+        }
+    }
+    if quiet ≽ required and voiced ≽ 8 then return n - 5
+    return 0
+}
+
+# If a speaker runs on, select the quietest 100 ms in the final 2.4 s.
+# Do not backtrack on a flat signal with no meaningful dip.
+@ public
+fn quiet_cut(list<f64> levels) → int {
+    let int n ← levels.length()
+    if n ≺ 125 then return n
+    mut f64 low ← 0.0
+    mut f64 total ← 0.0
+    mut int cut ← n
+    let int first ← n - 120
+    for exclusive 116 let offset {
+        let int i ← first + offset
+        let f64 value ← (levels[i] + levels[i + 1] + levels[i + 2] + levels[i + 3] + levels[i + 4]) * 0.2
+        total ← total + value
+        if value ≺ low {
+            low ← value
+            cut ← i + 2
+        }
+    }
+    return low ≺ total / 116.0 - 2.0 ✓ cut ✗ n
+}
+
+# Inputs are normalized to lower case by the host. Frequency alone is
+# ambiguous outside the seven NOAA weather broadcast channels.
+@ public
+fn radio_profile(string systemName, string department, string channel, string mode, int khz) → string {
+    if systemName.contains("national weather service") or channel.contains("weather radio") or mode.contains("weather") then return "Weather"
+    if khz ≽ 162400 and khz ≼ 162550 and khz % 25 ≡ 0 then return "Weather"
+    if department.contains("amateur radio") or systemName.contains("amateur radio") then return "Amateur"
+    if systemName ≡ "north carolina viper" or systemName ≡ "buncombe" then return "Regional"
+    return "General"
+}

@@ -1,0 +1,674 @@
+[
+  {
+    "file": "Samantha-00-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Today sunny with highs in the lower fifties."
+  },
+  {
+    "file": "Samantha-00-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Today sunny with highs in the lower fifties."
+  },
+  {
+    "file": "Samantha-01-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Tonight clear and cold with lows in the upper twenties."
+  },
+  {
+    "file": "Samantha-01-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Tonight clear and cold with lows in the upper twenties."
+  },
+  {
+    "file": "Samantha-02-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "West winds around five miles per hour after midnight."
+  },
+  {
+    "file": "Samantha-02-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "West winds around five miles per hour after midnight."
+  },
+  {
+    "file": "Samantha-03-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "The normal high temperature is well below the record high."
+  },
+  {
+    "file": "Samantha-03-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "The normal high temperature is well below the record high."
+  },
+  {
+    "file": "Samantha-04-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "The dew point held steady and the relative humidity fell."
+  },
+  {
+    "file": "Samantha-04-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "The dew point held steady and the relative humidity fell."
+  },
+  {
+    "file": "Samantha-05-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "There were no cooling degree days yesterday."
+  },
+  {
+    "file": "Samantha-05-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "There were no cooling degree days yesterday."
+  },
+  {
+    "file": "Samantha-06-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "A chance of freezing rain before sunrise on Tuesday."
+  },
+  {
+    "file": "Samantha-06-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "A chance of freezing rain before sunrise on Tuesday."
+  },
+  {
+    "file": "Samantha-07-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "The barometric pressure was rising slowly at the airport."
+  },
+  {
+    "file": "Samantha-07-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "The barometric pressure was rising slowly at the airport."
+  },
+  {
+    "file": "Samantha-08-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Visibility may drop quickly as the fog moves into the valley."
+  },
+  {
+    "file": "Samantha-08-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Visibility may drop quickly as the fog moves into the valley."
+  },
+  {
+    "file": "Samantha-09-clean.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Expect patchy frost tonight with light winds and partly cloudy skies."
+  },
+  {
+    "file": "Samantha-09-radio.wav",
+    "kind": "forecast",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Expect patchy frost tonight with light winds and partly cloudy skies."
+  },
+  {
+    "file": "Samantha-10-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Scattered showers will pass through Swannanoa and Black Mountain."
+  },
+  {
+    "file": "Samantha-10-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Scattered showers will pass through Swannanoa and Black Mountain."
+  },
+  {
+    "file": "Samantha-11-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "In Asheville the wind was calm and the sky was clear."
+  },
+  {
+    "file": "Samantha-11-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "In Asheville the wind was calm and the sky was clear."
+  },
+  {
+    "file": "Samantha-12-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "A flash flood warning remains in effect for Buncombe County."
+  },
+  {
+    "file": "Samantha-12-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "A flash flood warning remains in effect for Buncombe County."
+  },
+  {
+    "file": "Samantha-13-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Dry weather is expected near Weaverville through the weekend."
+  },
+  {
+    "file": "Samantha-13-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Dry weather is expected near Weaverville through the weekend."
+  },
+  {
+    "file": "Samantha-14-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "The French Broad River at Hendersonville was falling."
+  },
+  {
+    "file": "Samantha-14-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "The French Broad River at Hendersonville was falling."
+  },
+  {
+    "file": "Samantha-15-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "A winter weather advisory covers the higher elevations of Haywood and Madison counties."
+  },
+  {
+    "file": "Samantha-15-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "A winter weather advisory covers the higher elevations of Haywood and Madison counties."
+  },
+  {
+    "file": "Samantha-16-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Heavy rain is expected along the Blue Ridge near Mount Mitchell."
+  },
+  {
+    "file": "Samantha-16-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Heavy rain is expected along the Blue Ridge near Mount Mitchell."
+  },
+  {
+    "file": "Samantha-17-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Between Brevard and Waynesville look for sleet at higher elevations."
+  },
+  {
+    "file": "Samantha-17-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Between Brevard and Waynesville look for sleet at higher elevations."
+  },
+  {
+    "file": "Samantha-18-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "The storm near Chimney Rock is moving east toward Lake Lure."
+  },
+  {
+    "file": "Samantha-18-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "The storm near Chimney Rock is moving east toward Lake Lure."
+  },
+  {
+    "file": "Samantha-19-clean.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "This is the National Weather Service in Greenville Spartanburg."
+  },
+  {
+    "file": "Samantha-19-radio.wav",
+    "kind": "places",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "This is the National Weather Service in Greenville Spartanburg."
+  },
+  {
+    "file": "Samantha-20-clean.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "The driver turned left after crossing the bridge."
+  },
+  {
+    "file": "Samantha-20-radio.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "The driver turned left after crossing the bridge."
+  },
+  {
+    "file": "Samantha-21-clean.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Someone left a yellow bag on the wooden bench."
+  },
+  {
+    "file": "Samantha-21-radio.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Someone left a yellow bag on the wooden bench."
+  },
+  {
+    "file": "Samantha-22-clean.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "Please repeat the last message when you are ready."
+  },
+  {
+    "file": "Samantha-22-radio.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "Please repeat the last message when you are ready."
+  },
+  {
+    "file": "Samantha-23-clean.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "clean",
+    "reference": "A small boat was tied up near the old mill."
+  },
+  {
+    "file": "Samantha-23-radio.wav",
+    "kind": "control",
+    "voice": "Samantha",
+    "condition": "radio",
+    "reference": "A small boat was tied up near the old mill."
+  },
+  {
+    "file": "Eddy-00-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Today sunny with highs in the lower fifties."
+  },
+  {
+    "file": "Eddy-00-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Today sunny with highs in the lower fifties."
+  },
+  {
+    "file": "Eddy-01-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Tonight clear and cold with lows in the upper twenties."
+  },
+  {
+    "file": "Eddy-01-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Tonight clear and cold with lows in the upper twenties."
+  },
+  {
+    "file": "Eddy-02-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "West winds around five miles per hour after midnight."
+  },
+  {
+    "file": "Eddy-02-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "West winds around five miles per hour after midnight."
+  },
+  {
+    "file": "Eddy-03-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "The normal high temperature is well below the record high."
+  },
+  {
+    "file": "Eddy-03-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "The normal high temperature is well below the record high."
+  },
+  {
+    "file": "Eddy-04-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "The dew point held steady and the relative humidity fell."
+  },
+  {
+    "file": "Eddy-04-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "The dew point held steady and the relative humidity fell."
+  },
+  {
+    "file": "Eddy-05-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "There were no cooling degree days yesterday."
+  },
+  {
+    "file": "Eddy-05-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "There were no cooling degree days yesterday."
+  },
+  {
+    "file": "Eddy-06-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "A chance of freezing rain before sunrise on Tuesday."
+  },
+  {
+    "file": "Eddy-06-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "A chance of freezing rain before sunrise on Tuesday."
+  },
+  {
+    "file": "Eddy-07-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "The barometric pressure was rising slowly at the airport."
+  },
+  {
+    "file": "Eddy-07-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "The barometric pressure was rising slowly at the airport."
+  },
+  {
+    "file": "Eddy-08-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Visibility may drop quickly as the fog moves into the valley."
+  },
+  {
+    "file": "Eddy-08-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Visibility may drop quickly as the fog moves into the valley."
+  },
+  {
+    "file": "Eddy-09-clean.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Expect patchy frost tonight with light winds and partly cloudy skies."
+  },
+  {
+    "file": "Eddy-09-radio.wav",
+    "kind": "forecast",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Expect patchy frost tonight with light winds and partly cloudy skies."
+  },
+  {
+    "file": "Eddy-10-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Scattered showers will pass through Swannanoa and Black Mountain."
+  },
+  {
+    "file": "Eddy-10-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Scattered showers will pass through Swannanoa and Black Mountain."
+  },
+  {
+    "file": "Eddy-11-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "In Asheville the wind was calm and the sky was clear."
+  },
+  {
+    "file": "Eddy-11-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "In Asheville the wind was calm and the sky was clear."
+  },
+  {
+    "file": "Eddy-12-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "A flash flood warning remains in effect for Buncombe County."
+  },
+  {
+    "file": "Eddy-12-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "A flash flood warning remains in effect for Buncombe County."
+  },
+  {
+    "file": "Eddy-13-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Dry weather is expected near Weaverville through the weekend."
+  },
+  {
+    "file": "Eddy-13-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Dry weather is expected near Weaverville through the weekend."
+  },
+  {
+    "file": "Eddy-14-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "The French Broad River at Hendersonville was falling."
+  },
+  {
+    "file": "Eddy-14-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "The French Broad River at Hendersonville was falling."
+  },
+  {
+    "file": "Eddy-15-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "A winter weather advisory covers the higher elevations of Haywood and Madison counties."
+  },
+  {
+    "file": "Eddy-15-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "A winter weather advisory covers the higher elevations of Haywood and Madison counties."
+  },
+  {
+    "file": "Eddy-16-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Heavy rain is expected along the Blue Ridge near Mount Mitchell."
+  },
+  {
+    "file": "Eddy-16-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Heavy rain is expected along the Blue Ridge near Mount Mitchell."
+  },
+  {
+    "file": "Eddy-17-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Between Brevard and Waynesville look for sleet at higher elevations."
+  },
+  {
+    "file": "Eddy-17-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Between Brevard and Waynesville look for sleet at higher elevations."
+  },
+  {
+    "file": "Eddy-18-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "The storm near Chimney Rock is moving east toward Lake Lure."
+  },
+  {
+    "file": "Eddy-18-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "The storm near Chimney Rock is moving east toward Lake Lure."
+  },
+  {
+    "file": "Eddy-19-clean.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "This is the National Weather Service in Greenville Spartanburg."
+  },
+  {
+    "file": "Eddy-19-radio.wav",
+    "kind": "places",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "This is the National Weather Service in Greenville Spartanburg."
+  },
+  {
+    "file": "Eddy-20-clean.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "The driver turned left after crossing the bridge."
+  },
+  {
+    "file": "Eddy-20-radio.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "The driver turned left after crossing the bridge."
+  },
+  {
+    "file": "Eddy-21-clean.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Someone left a yellow bag on the wooden bench."
+  },
+  {
+    "file": "Eddy-21-radio.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Someone left a yellow bag on the wooden bench."
+  },
+  {
+    "file": "Eddy-22-clean.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "Please repeat the last message when you are ready."
+  },
+  {
+    "file": "Eddy-22-radio.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "Please repeat the last message when you are ready."
+  },
+  {
+    "file": "Eddy-23-clean.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "clean",
+    "reference": "A small boat was tied up near the old mill."
+  },
+  {
+    "file": "Eddy-23-radio.wav",
+    "kind": "control",
+    "voice": "Eddy",
+    "condition": "radio",
+    "reference": "A small boat was tied up near the old mill."
+  }
+]

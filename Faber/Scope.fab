@@ -1,0 +1,13 @@
++++ toml
+locale = "en"
+
++++ faber
+# One 16 ms hop. Each side contributes 256 normalized FFT powers
+# followed by its squared peak. Write dBFS once, before interpolation.
+@ public
+kernel scope_db(tensor<f32, [514]> power, mut tensor<f32, [514]> output) → void {
+    for from power at [i] thread lane let energy {
+        let f32 safe ← energy ≺ 0.00000000000001 ✓ 0.00000000000001 ✗ energy
+        output[[i]] ← 4.342944819 * ln safe
+    }
+}

@@ -1,0 +1,15 @@
+.build/
+dist/
+.DS_Store
+__pycache__/
+.swiftpm/
+*.xcuserstate
+*.app/
+*.log
+*.sqlite*
+*.db
+*.wav
+*.aiff
+*.m4a
+*.mp3
+*.pcm

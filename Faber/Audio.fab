@@ -1,0 +1,185 @@
++++ toml
+locale = "en"
+
++++ faber
+# All host filters expect mono normalized samples at 16 kHz.
+# The recurrence rejects DC while keeping the voice band flat.
+@ public
+fn reject_dc(mut list<f64> samples, mut list<f64> memory, bool first) → void {
+    if samples.length() ≡ 0 then return
+    mut f64 x1 ← first ✓ samples[0] ✗ memory[0]
+    mut f64 y ← memory[1]
+    for exclusive samples.length() let i {
+        let f64 x ← samples[i]
+        y ← x - x1 + 0.994 * y
+        samples[i] ← y
+        x1 ← x
+    }
+    memory[0] ← x1
+    memory[1] ← y
+}
+
+# Unit gain biquad outside the notch. Use narrow cuts so adjacent vowels survive.
+@ public
+fn notch(mut list<f64> samples, f64 hz, mut list<f64> memory, int slot) → void {
+    let f64 omega ← 2.0 * π * hz / 16000.0
+    let f64 alpha ← sin omega / 36.0
+    let f64 scale ← 1.0 / (1.0 + alpha)
+    let f64 middle ← (0.0 - 2.0 * cos omega) * scale
+    let f64 tail ← (1.0 - alpha) * scale
+    mut f64 x1 ← memory[slot + 0]
+    mut f64 x2 ← memory[slot + 1]
+    mut f64 y1 ← memory[slot + 2]
+    mut f64 y2 ← memory[slot + 3]
+    for exclusive samples.length() let i {
+        let f64 x ← samples[i]
+        let f64 y ← scale * (x + x2) + middle * (x1 - y1) - tail * y2
+        samples[i] ← y
+        x2 ← x1
+        x1 ← x
+        y2 ← y1
+        y1 ← y
+    }
+    memory[slot] ← x1
+    memory[slot + 1] ← x2
+    memory[slot + 2] ← y1
+    memory[slot + 3] ← y2
+}
+
+# In-place radix-2 FFT on split complex buffers. Precomputed tables are
+# shared by all frames. The inverse is scaled once after the last stage.
+@ public
+fn fft512(mut list<f64> re, mut list<f64> im, list<int> reversed, list<f64> cosines, list<f64> sines, bool inverse) → void {
+    let f64 sign ← inverse ✓ 1.0 ✗ -1.0
+    for exclusive 512 let i {
+        let int j ← reversed[i]
+        if j ≻ i {
+            let f64 x ← re[i]
+            let f64 y ← im[i]
+            re[i] ← re[j]
+            im[i] ← im[j]
+            re[j] ← x
+            im[j] ← y
+        }
+    }
+    mut int span ← 1
+    mut int stride ← 256
+    for exclusive 9 let stage {
+        for exclusive span let lane {
+            let int k ← lane * stride
+            let f64 c ← cosines[k]
+            let f64 s ← sign * sines[k]
+            for exclusive stride let block {
+                let int offset ← span * block
+                let int i ← lane + 2 * offset
+                let int j ← i + span
+                let f64 v ← re[j]
+                let f64 w ← im[j]
+                let f64 a ← c * v - s * w
+                let f64 b ← s * v + c * w
+                let f64 x ← re[i]
+                let f64 y ← im[i]
+                re[i] ← x + a
+                im[i] ← y + b
+                re[j] ← x - a
+                im[j] ← y - b
+            }
+        }
+        if stage ≺ 8 {
+            span ← span * 2
+            stride ← stride / 2
+        }
+    }
+    if inverse {
+        for exclusive 512 let i {
+            re[i] ← re[i] / 512.0
+            im[i] ← im[i] / 512.0
+        }
+    }
+}
+
+# Raised-cosine shoulders each side of the band. The zero-phase frequency
+# response is applied symmetrically to positive and negative frequencies.
+@ public
+fn passband(f64 hz, f64 low, f64 high) → f64 {
+    if hz ≺ low {
+        let f64 t ← (low - hz) / 120.0
+        if t ≽ 1.0 then return 0.0
+        return 0.5 + 0.5 * cos (π * t)
+    }
+    if hz ≻ high {
+        let f64 t ← (hz - high) / 450.0
+        if t ≽ 1.0 then return 0.0
+        return 0.5 + 0.5 * cos (π * t)
+    }
+    return 1.0
+}
+
+# Follow falling power faster than rising power. A rolling percentile limits
+# how much sustained speech can be absorbed by the noise estimate.
+@ public
+fn track_floor(mut list<f64> estimate, list<f64> power, list<f64> ceiling) → void {
+    for exclusive 257 let i {
+        let f64 old ← estimate[i]
+        let f64 rate ← power[i] ≺ old ✓ 0.16 ✗ 0.018
+        let f64 updated ← old + rate * (power[i] - old)
+        estimate[i] ← updated ≻ ceiling[i] ✓ ceiling[i] ✗ updated
+    }
+}
+
+# Interpolate spectral subtraction and Wiener gains independently.
+# A residual floor avoids hard bin gating and musical noise.
+@ public
+fn bin_gain(f64 energy, f64 noise, f64 subtract, f64 wiener) → f64 {
+    let f64 raw ← noise / (energy + 0.000000000001)
+    let f64 ratio ← raw ≻ 1.0 ✓ 1.0 ✗ raw
+    let f64 clean ← 1.0 - ratio
+    let f64 removed ← √ (1.0 - subtract * ratio)
+    let f64 gain ← removed * (1.0 - wiener * (1.0 - clean))
+    return gain ≺ 0.12 ✓ 0.12 ✗ gain
+}
+
+@ public
+fn gains(list<f64> power, list<f64> noise, mut list<f64> output, f64 subtract, f64 wiener) → void {
+    for exclusive power.length() let i {
+        output[i] ← bin_gain(power[i], noise[i], subtract, wiener)
+    }
+}
+
+# Move the gain slowly between level estimates and limit headroom. Quiet
+# input never receives extra gain just to meet a loudness target.
+@ public
+fn level_gain(f64 rms, f64 peak, f64 target, f64 previous) → f64 {
+    if rms ≺ 0.0018 then return 1.0
+    let f64 desired ← target / rms
+    let f64 bounded ← desired ≻ 15.85 ✓ 15.85 ✗ desired
+    let f64 speed ← bounded ≺ previous ✓ 0.78 ✗ 0.19
+    let f64 next ← previous ≺ 0.0 ✓ bounded ✗ previous + (bounded - previous) * speed
+    if peak * next ≻ 0.92 then return 0.92 / peak
+    return next
+}
+
+# The monitor runs on 50 ms blocks, independently from the analysis FFT.
+# Persist two transposed direct-form II delays per section between blocks.
+@ public
+fn monitor_filter(mut list<f64> samples, mut list<f64> memory, int slot, f64 hz, f64 quality, bool highpass) → void {
+    let f64 omega ← 2.0 * π * hz / 16000.0
+    let f64 alpha ← sin omega / (2.0 * quality)
+    let f64 scale ← 1.0 / (1.0 + alpha)
+    let f64 c ← cos omega
+    let f64 a1 ← (0.0 - 2.0 * c) * scale
+    let f64 a2 ← (1.0 - alpha) * scale
+    let f64 b0 ← highpass ✓ (1.0 + c) * 0.5 * scale ✗ scale
+    let f64 b1 ← highpass ✓ 0.0 - 2.0 * b0 ✗ a1
+    mut f64 d1 ← memory[slot]
+    mut f64 d2 ← memory[slot + 1]
+    for exclusive samples.length() let i {
+        let f64 x ← samples[i]
+        let f64 y ← b0 * x + d1
+        d1 ← b1 * x - a1 * y + d2
+        d2 ← b0 * x - a2 * y
+        samples[i] ← y
+    }
+    memory[slot] ← d1
+    memory[slot + 1] ← d2
+}

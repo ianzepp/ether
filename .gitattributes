@@ -1,0 +1,7 @@
+*.bin binary
+*.icns binary
+Sources/Ether/GeneratedRadio.swift linguist-generated=true whitespace=-blank-at-eof
+Sources/RadioDSP/Audio.swift linguist-generated=true whitespace=-blank-at-eof
+Resources/Relief.metal linguist-generated=true
+Resources/Spectrum.metal linguist-generated=true
+Resources/Scope.metal linguist-generated=true

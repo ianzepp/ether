@@ -1,0 +1,14 @@
+{
+  "originHash" : "845c3dbcd5626dd56a18a5d3759e50ad80d7b2c0998d8b04c4d62f3e692379b5",
+  "pins" : [
+    {
+      "identity" : "apple",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/faberlang/apple.git",
+      "state" : {
+        "revision" : "af66047aeea733c2c4b7952a1b758966ce3b0e19"
+      }
+    }
+  ],
+  "version" : 3
+}

@@ -1,0 +1,16 @@
++++ toml
+locale = "en"
+
++++ faber
+# Same per-bin operation as bin_gain in Audio.fab, batched over STFT frames.
+@ public
+kernel spectral_gain(tensor<f32, [16384]> power, tensor<f32, [16384]> noise, tensor<f32, [2]> settings, mut tensor<f32, [16384]> output) → void {
+    for from power at [i] thread lane let energy {
+        let f32 raw ← noise[[i]] / (energy + 0.000000000001)
+        let f32 ratio ← raw ≻ 1.0 ✓ 1.0 ✗ raw
+        let f32 clean ← 1.0 - ratio
+        let f32 removed ← √ (1.0 - settings[[0]] * ratio)
+        let f32 gain ← removed * (1.0 - settings[[1]] * (1.0 - clean))
+        output[[i]] ← gain ≺ 0.12 ✓ 0.12 ✗ gain
+    }
+}

@@ -1,0 +1,19 @@
++++ toml
+locale = "en"
+
++++ faber
+# Terrain samples run west to east, north to south. A padded row on each
+# side lets the host submit 32-row tiles with their actual north/south neighbors.
+# Horizontal spacing is 104.17 m. Relief is exaggerated 4x in the view.
+@ public
+kernel relief(tensor<f32, [49152]> heights, tensor<f32, [52224]> padded, mut tensor<f32, [49152, 4]> reliefMap) → void {
+    for from heights at [i] thread lane let h {
+        let f32 dx ← (padded[[i + 1535]] - padded[[i + 1537]]) * 0.0192
+        let f32 dy ← (padded[[i + 3072]] - padded[[i]]) * 0.0192
+        let f32 inv ← 1.0 / √ (dx * dx + dy * dy + 1.0)
+        reliefMap[[i, 0]] ← dx * inv
+        reliefMap[[i, 1]] ← dy * inv
+        reliefMap[[i, 2]] ← inv
+        reliefMap[[i, 3]] ← h * 0.004
+    }
+}
